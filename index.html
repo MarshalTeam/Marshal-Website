@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A multipurpose Discord bot with moderation, economy, fun commands and useful tools.">
+  <title>Marshal | Discord Bot</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <style>
+    body {
+      background: #000000;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .navbar {
+      background: #000000;
+      border-bottom: 1px solid #8b8b8b;
+    }
+    .navbar-brand { font-weight: 800; letter-spacing: .3px; }
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      margin-right: 8px;
+      border-radius: 2px;
+      background: #8b8b8b;
+      color: #000000;
+      font-weight: 900;
+    }
+    .hero {
+      padding: 105px 0 90px;
+      background: radial-gradient(circle at 75% 20%, rgba(82, 82, 82, 0.22), transparent 38%);
+    }
+    .hero h1 {
+      font-size: clamp(2.7rem, 6vw, 4.5rem);
+      font-weight: 850;
+      letter-spacing: -2px;
+    }
+    .hero h1 span { color: #8b8b8b; }
+    .muted { color: #ffffff; }
+    .section { padding: 75px 0; }
+    .section-title { font-weight: 800; letter-spacing: -.7px; }
+    .feature-card {
+      height: 100%;
+      padding: 25px;
+      border-radius: 15px;
+      background: #000000;
+      border: 1px solid rgba(255,255,255,.08);
+      transition: .2s;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(230, 239, 255, 0.5);
+    }
+    .feature-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 45px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      background: rgba(120,170,255,.15);
+      font-size: 22px;
+    }
+    .btn-marshal {
+      background: #8b8b8b;
+      color: #000000;
+      border: 1px solid #8b8b8b;
+      font-weight: 700;
+    }
+    .btn-marshal:hover {
+      background: #8b8b8b;
+      border-color: #8b8b8b;
+      color: #000000;
+    }
+    .btn-outline-light { font-weight: 600; }
+    .about-box {
+      background: #000000;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 16px;
+      padding: 30px;
+    }
+    footer {
+      padding: 25px 0;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: #ffffff;
+    }
+    a { text-decoration: none; }
+  </style>
+<link rel="icon" href="Marshal.png" type="image/png">
+  <meta property="og:title" content="Marshal | Discord Bot">
+  <meta property="og:description" content="Moderation, economy, fun and everyday utilities for your Discord community.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#000000">
+  <link rel="stylesheet" href="enhancements.css?v=8">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <img src="Marshal.png" height="52" width="52" alt="Marshal logo"> Marshal
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+        aria-controls="menu" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="commands.html">Commands</a></li>
+          <li class="nav-item"><a class="nav-link" href="changelog.html">Changelog</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://discord.gg/KqzXqHvub">Support</a></li>
+          <li class="nav-item">
+            <a class="btn btn-marshal btn-sm ms-lg-2" href="https://discord.com/oauth2/authorize?client_id=1564700466061778965">Add Marshal</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <h1>Meet <span>Marshal.</span></h1>
+            <p class="muted fs-5 mt-4 mb-4">
+              A Discord bot for managing your server, playing around with friends and making everyday tasks a little easier.
+            </p>
+            <div class="d-flex flex-wrap gap-3 hero-actions">
+              <a class="btn btn-marshal btn-lg" href="https://discord.com/oauth2/authorize?client_id=1564700466061778965">Add to Discord</a>
+              <a class="btn btn-outline-light btn-lg" href="commands.html">Explore commands</a>
+            </div>
+            <div class="marshal-stats" aria-label="Marshal statistics">
+              <div class="marshal-stat"><strong id="stat-servers">-</strong><span>Servers</span></div>
+              <div class="marshal-stat"><strong id="stat-installs">-</strong><span>User Installs</span></div>
+            </div>
+            <p class="stats-note" id="stats-note" role="status">Loading statistics…</p>
+          </div>
+          <div class="col-lg-5 text-center hero-logo-panel">
+            <div class="about-box py-5">
+              <div class="brand-icon mx-auto mb-3" style="border-radius:2px;"><img src="Marshal.png" height="120" width="120" alt="Marshal logo"></div>
+              <h2 class="h3 fw-bold mb-2">Marshal</h2>
+              <p class="muted mb-0">Discord bot</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="section" id="about">
+      <div class="container">
+        <div class="row justify-content-center text-center">
+          <div class="col-lg-8">
+            <h2 class="section-title mb-3">About Marshal</h2>
+            <p class="muted fs-5">
+              Marshal started as a personal coding project. The idea is simple: build a bot that is useful to server staff and gives everyone else something fun to do.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pt-0" id="features">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title">Features</h2>
+          <p class="muted">Here’s what you can do with Marshal.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card">
+              <div class="feature-icon">🛡️</div>
+              <h3 class="h5 fw-bold">Moderation</h3>
+              <p class="muted mb-0">
+                Warn members, check their warning history and mute them when needed.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card">
+              <div class="feature-icon">🎉</div>
+              <h3 class="h5 fw-bold">Fun</h3>
+              <p class="muted mb-0">
+                Roll the dice or try a few fun commands with your friends.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card">
+              <div class="feature-icon">⚙️</div>
+              <h3 class="h5 fw-bold">Utility</h3>
+              <p class="muted mb-0">
+                Set a reminder for later or do a quick calculation without leaving Discord.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card">
+              <div class="feature-icon">🪙</div>
+              <h3 class="h5 fw-bold">Economy</h3>
+              <p class="muted mb-0">
+                Cook food to earn coins, send some to a friend or see who has the most on your server.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section class="section pt-0" id="preview"><div class="container"><div class="row align-items-center g-4"><div class="col-lg-5"><p class="eyebrow">A closer look</p><h2 class="section-title">Your server, your economy.</h2><p class="muted">Coins stay on the server where you earn them. Try the interactive leaderboard to see how it works with example accounts.</p><a class="btn btn-outline-light" href="commands.html#economy">Explore economy commands</a></div><div class="col-lg-7"><div class="demo"><div class="demo-label">Try it out · Example data</div><div class="demo-embed"><strong>Economy Leaderboard for Example Server</strong><div id="demo-rows" aria-live="polite"></div><small id="demo-page"></small></div><div class="d-flex gap-2 mt-3"><button class="btn btn-secondary btn-sm" id="prev">« Previous</button><button class="btn btn-success btn-sm" id="next">Next »</button></div></div></div></div></div></section>
+<section class="section pt-0" id="faq"><div class="container"><h2 class="section-title mb-4">Frequently asked questions</h2><div class="faq"><details><summary>How do I use Marshal?</summary><p>Type / to find Marshal’s slash commands, or use the m! prefix. The command list has examples of both.</p></details><details><summary>Are coins shared across servers?</summary><p>No. Each server has its own economy, balances and leaderboard.</p></details><details><summary>Do coins have real-world value?</summary><p>No. Coins are virtual points for entertainment only.</p></details><details><summary>Where can I get help or report a bug?</summary><p>Visit the <a href="https://discord.gg/KqzXqHvub">support server</a>.</p></details></div></div></section>
+    <section class="section pt-0" id="join">
+      <div class="container">
+        <div class="about-box text-center py-5">
+          <h2 class="section-title mb-3">Add Marshal to your server</h2>
+          <p class="muted mb-4">Join our support server if you need help, want to report a bug or have an idea for Marshal.</p>
+          <div class="d-flex justify-content-center flex-wrap gap-3">
+            <a class="btn btn-marshal btn-lg" id="invite-link" href="https://discord.com/oauth2/authorize?client_id=1564700466061778965">Add to Discord</a>
+            <a class="btn btn-outline-light btn-lg" id="server-link" href="https://discord.gg/KqzXqHvub">Support Server</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2">
+      <span><strong>Marshal</strong> | Discord Bot</span>
+      <div class="d-flex flex-wrap gap-3"><a class="link-light" href="terms.html">Terms of Service</a><a class="link-light" href="privacy.html">Privacy Policy</a></div>
+      <span>© <span id="year"></span> Marshal</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const BOT_INVITE_URL = "https://discord.com/oauth2/authorize?client_id=1564700466061778965";
+    const DISCORD_SERVER_URL = "https://discord.gg/KqzXqHvub";
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function setDiscordLink(id, url) {
+      const button = document.getElementById(id);
+      if (url.startsWith("https://")) {
+        button.href = url;
+        button.target = "_blank";
+        button.rel = "noopener noreferrer";
+      } else {
+        button.addEventListener("click", function (event) {
+          event.preventDefault();
+          alert("This Discord link is currently unavailable.");
+        });
+      }
+    }
+
+    setDiscordLink("invite-link", BOT_INVITE_URL);
+    setDiscordLink("server-link", DISCORD_SERVER_URL);
+  </script>
+<script src="preview.js" defer></script>
+<script src="stats.js" defer></script><script src="mobile.js" defer></script><script src="privacy-notice.js?v=8" defer></script></body>
+</html>
